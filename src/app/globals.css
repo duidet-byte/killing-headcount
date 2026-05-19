@@ -49,8 +49,15 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  /* Ollivere-inspired palette */
+  --rich-black: #252222;
+  --creamy-white: #f7f7ef;
+  --dim-grey: #606060;
+  --mid-grey: #c0c0ba;
+  --blood-red: #c0191b;
+
+  --background: oklch(0.973 0.005 96.4); /* #f7f7ef creamy-white */
+  --foreground: oklch(0.178 0.012 14.5);  /* #252222 rich-black */
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
@@ -123,8 +130,29 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-family: var(--font-lato), Arial, Helvetica, sans-serif;
+    background-color: var(--creamy-white);
+    color: var(--rich-black);
   }
   html {
-    @apply font-sans;
+    scroll-behavior: smooth;
   }
+  h1, h2, h3 {
+    font-family: var(--font-lora), Georgia, serif;
+  }
+}
+
+/* Section backgrounds */
+.bg-cream { background-color: var(--creamy-white); }
+.bg-dark  { background-color: var(--rich-black); }
+.bg-mid-grey { background-color: var(--mid-grey); }
+.text-cream { color: var(--creamy-white); }
+.text-dark  { color: var(--rich-black); }
+.text-dim   { color: var(--dim-grey); }
+
+/* Scroll snap for horizontal train */
+.train-scroll-container {
+  overflow: hidden;
+  position: sticky;
+  top: 0;
 }
